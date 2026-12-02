@@ -594,9 +594,10 @@ a{color:#162f7f}a:hover{color:#0f2260}
 
       <div class="{{c.existingSpn}}">
         <span class="flabel" id="lbl-es">Existing SPN Access?<span class="req">*</span></span>
-        <div class="dd half">
-          <button class="dd-btn" onClick="{{dd.existingSpn.toggle}}" aria-haspopup="listbox" aria-expanded="{{dd.existingSpn.open}}" aria-labelledby="lbl-es"><span class="{{dd.existingSpn.valCls}}">{{dd.existingSpn.text}}</span><span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></span></button>
-          <sc-if value="{{dd.existingSpn.open}}" hint-placeholder-val="{{false}}"><div class="dd-menu" role="listbox"><sc-for list="{{dd.existingSpn.opts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+        <div class="choices" role="radiogroup" aria-labelledby="lbl-es">
+          <sc-for list="{{ch.existingSpn}}" as="o" hint-placeholder-count="4">
+            <button class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rdot"></span>{{o.label}}</button>
+          </sc-for>
         </div>
         <sc-if value="{{has.existingSpn}}" hint-placeholder-val="{{false}}"><p class="field-err">{{e.existingSpn}}</p></sc-if>
       </div>
@@ -614,18 +615,20 @@ a{color:#162f7f}a:hover{color:#0f2260}
 
       <div class="{{c.tenantType}}">
         <span class="flabel" id="lbl-tt">Tenant Type?<span class="req">*</span></span>
-        <div class="dd half">
-          <button class="dd-btn" onClick="{{dd.tenantType.toggle}}" aria-haspopup="listbox" aria-expanded="{{dd.tenantType.open}}" aria-labelledby="lbl-tt"><span class="{{dd.tenantType.valCls}}">{{dd.tenantType.text}}</span><span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></span></button>
-          <sc-if value="{{dd.tenantType.open}}" hint-placeholder-val="{{false}}"><div class="dd-menu" role="listbox"><sc-for list="{{dd.tenantType.opts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+        <div class="choices" role="radiogroup" aria-labelledby="lbl-tt">
+          <sc-for list="{{ch.tenantType}}" as="o" hint-placeholder-count="4">
+            <button class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rdot"></span>{{o.label}}</button>
+          </sc-for>
         </div>
         <sc-if value="{{has.tenantType}}" hint-placeholder-val="{{false}}"><p class="field-err">{{e.tenantType}}</p></sc-if>
       </div>
 
       <div class="{{c.authType}}">
         <span class="flabel" id="lbl-at">Type of Authentication?<span class="req">*</span></span>
-        <div class="dd half">
-          <button class="dd-btn" onClick="{{dd.authType.toggle}}" aria-haspopup="listbox" aria-expanded="{{dd.authType.open}}" aria-labelledby="lbl-at"><span class="{{dd.authType.valCls}}">{{dd.authType.text}}</span><span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></span></button>
-          <sc-if value="{{dd.authType.open}}" hint-placeholder-val="{{false}}"><div class="dd-menu" role="listbox"><sc-for list="{{dd.authType.opts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+        <div class="choices" role="radiogroup" aria-labelledby="lbl-at">
+          <sc-for list="{{ch.authType}}" as="o" hint-placeholder-count="4">
+            <button class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rdot"></span>{{o.label}}</button>
+          </sc-for>
         </div>
         <sc-if value="{{has.authType}}" hint-placeholder-val="{{false}}"><p class="field-err">{{e.authType}}</p></sc-if>
       </div>
@@ -667,7 +670,7 @@ a{color:#162f7f}a:hover{color:#0f2260}
       <div class="{{c.freq}}">
         <span class="flabel" id="lbl-fq">How frequently do you access or extract data from the UDP database?<span class="req">*</span></span>
         <div class="choices" role="radiogroup" aria-labelledby="lbl-fq">
-          <sc-for list="{{freqOpts}}" as="o" hint-placeholder-count="5">
+          <sc-for list="{{ch.freq}}" as="o" hint-placeholder-count="5">
             <button class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rdot"></span>{{o.label}}</button>
           </sc-for>
         </div>
@@ -681,18 +684,20 @@ a{color:#162f7f}a:hover{color:#0f2260}
 
       <div class="{{c.storage}}">
         <span class="flabel" id="lbl-sl">Which storage location is the UDP data stored in?<span class="req">*</span></span>
-        <div class="dd half">
-          <button class="dd-btn" onClick="{{dd.storage.toggle}}" aria-haspopup="listbox" aria-expanded="{{dd.storage.open}}" aria-labelledby="lbl-sl"><span class="{{dd.storage.valCls}}">{{dd.storage.text}}</span><span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></span></button>
-          <sc-if value="{{dd.storage.open}}" hint-placeholder-val="{{false}}"><div class="dd-menu" role="listbox"><sc-for list="{{dd.storage.opts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+        <div class="choices" role="radiogroup" aria-labelledby="lbl-sl">
+          <sc-for list="{{ch.storage}}" as="o" hint-placeholder-count="4">
+            <button class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rdot"></span>{{o.label}}</button>
+          </sc-for>
         </div>
         <sc-if value="{{has.storage}}" hint-placeholder-val="{{false}}"><p class="field-err">{{e.storage}}</p></sc-if>
       </div>
 
       <div class="{{c.downstream}}">
         <span class="flabel" id="lbl-du">Who are the downstream users that will have access to this data?<span class="req">*</span></span>
-        <div class="dd half">
-          <button class="dd-btn" onClick="{{dd.downstream.toggle}}" aria-haspopup="listbox" aria-expanded="{{dd.downstream.open}}" aria-labelledby="lbl-du"><span class="{{dd.downstream.valCls}}">{{dd.downstream.text}}</span><span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></span></button>
-          <sc-if value="{{dd.downstream.open}}" hint-placeholder-val="{{false}}"><div class="dd-menu" role="listbox"><sc-for list="{{dd.downstream.opts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+        <div class="choices" role="radiogroup" aria-labelledby="lbl-du">
+          <sc-for list="{{ch.downstream}}" as="o" hint-placeholder-count="4">
+            <button class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rdot"></span>{{o.label}}</button>
+          </sc-for>
         </div>
         <sc-if value="{{has.downstream}}" hint-placeholder-val="{{false}}"><p class="field-err">{{e.downstream}}</p></sc-if>
       </div>
@@ -1218,7 +1223,7 @@ class Component extends DCLogic {
       const el = document.querySelector('.sa .is-error, .sa .errbanner');
       const target = document.querySelector('.sa .field.is-error, .sa .apcard.is-error') || el;
       if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      const inp = target && target.querySelector && target.querySelector('input:not([type=file]), textarea, .dd-btn');
+      const inp = target && target.querySelector && target.querySelector('input:not([type=file]), textarea, .dd-btn, .choice');
       if (inp && inp.focus) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
     }, 30);
   }
@@ -1633,8 +1638,8 @@ class Component extends DCLogic {
     };
     const fv = Object.assign({}, f, { userOpen: !f.userLocked, hasManager: !!f.manager, hasOwner: !!f.owner });
     const dd = {};
-    ['existingSpn', 'tenantType', 'authType', 'storage', 'downstream'].forEach(k => { dd[k] = this.ddVals(k, OPTS[k], f[k], PH); });
-    const freqOpts = OPTS.freq.map(o => ({ label: o, on: f.freq === o, cls: 'choice' + (f.freq === o ? ' is-on' : ''), pick: () => this.setField('freq', o) }));
+    const ch = {};
+    ['existingSpn', 'tenantType', 'authType', 'freq', 'storage', 'downstream'].forEach(k => { ch[k] = OPTS[k].map(o => ({ label: o, on: f[k] === o, cls: 'choice' + (f[k] === o ? ' is-on' : ''), pick: () => this.setField(k, o) })); });
 
     const bj = {
       qs: BJQ.map(q => {
@@ -1678,7 +1683,7 @@ class Component extends DCLogic {
       hdr: hdr, home: home, d: d, oos: oos, goHome: goHome, goAccess: goAccess, goDashboard: goDashboard,
       startForm: () => this.startForm(''),
       steps: steps, form: form, ap: this.approvalVals(), f: fv, c: c, has: has, e: e, h: h, ic: ic, tg: tg, dd: dd, bj: bj,
-      freqOpts: freqOpts, rv: this.reviewVals(), succ: succ, v: this.viewVals(), m: this.modalVals(),
+      ch: ch, rv: this.reviewVals(), succ: succ, v: this.viewVals(), m: this.modalVals(),
       anyDD: !!s.openDD, closeDD: () => this.setState({ openDD: '' }),
       hasToast: !!s.toast, toast: s.toast
     };
