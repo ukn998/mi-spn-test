@@ -538,7 +538,7 @@ a{color:#162f7f}a:hover{color:#0f2260}
   <sc-if value="{{form.s1}}" hint-placeholder-val="{{false}}">
   <section class="card">
     <h2 class="h2">Detail</h2>
-    <p class="muted">Tell us who owns this identity and where it lives. Fields marked <span class="req">*</span> are required.</p>
+    <p class="muted" style="font-style: italic">Some details have been autofilled using information on your profile. Please review whether the information provided is accurate.</p>
     <sc-if value="{{form.showErrBanner}}" hint-placeholder-val="{{false}}">
       <div class="errbanner" role="alert"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16v.5"></path></svg><span><b>{{form.errTitle}}</b>Fill in the highlighted fields to continue.</span></div>
     </sc-if>
@@ -1140,8 +1140,8 @@ function seedApprovals(resolved) {
   return list;
 }
 function seedForm(level) {
-  const f = { mala: false, user: '', userLocked: false, manager: '', owner: '', identity: '', serviceTreeId: '', teamAlias: '', existingSpn: '', replaceSpn: false, tenantId: '', tenantType: '', authType: '', problem: '', usage: '', outcome: '', freq: '', emailSub: false, storage: '', downstream: '' };
-  if (level >= 1) Object.assign(f, { user: 'pabedesf', manager: 'rpatel', owner: 'jkim', identity: 'mi-churn-model-pipeline', serviceTreeId: '3f2b8c1e-5d47-4a9b-b2e1-90c6d7a4f312', teamAlias: 'daai-ds', existingSpn: 'No existing SPN access', tenantId: '72f988bf-86f1-41af-91ab-2d7cd011db47', tenantType: 'Microsoft corporate tenant', authType: 'Managed identity (system-assigned)' });
+  const f = { mala: false, user: 'Pat Pabedes (pabedesf)', userLocked: true, manager: 'rpatel', owner: '', identity: '', serviceTreeId: '', teamAlias: '', existingSpn: '', replaceSpn: false, tenantId: '', tenantType: '', authType: '', problem: '', usage: '', outcome: '', freq: '', emailSub: false, storage: '', downstream: '' };
+  if (level >= 1) Object.assign(f, { owner: 'jkim', identity: 'mi-churn-model-pipeline', serviceTreeId: '3f2b8c1e-5d47-4a9b-b2e1-90c6d7a4f312', teamAlias: 'daai-ds', existingSpn: 'No existing SPN access', tenantId: '72f988bf-86f1-41af-91ab-2d7cd011db47', tenantType: 'Microsoft corporate tenant', authType: 'Managed identity (system-assigned)' });
   if (level >= 2) Object.assign(f, { problem: BJQ[0].example, usage: BJQ[1].example, outcome: BJQ[2].example, freq: 'Daily', emailSub: true, storage: 'Azure Data Lake Storage Gen2', downstream: 'Internal Microsoft users' });
   return f;
 }
@@ -1621,7 +1621,7 @@ class Component extends DCLogic {
     const keys = ['user', 'manager', 'owner', 'identity', 'serviceTreeId', 'teamAlias', 'existingSpn', 'tenantId', 'tenantType', 'authType', 'freq', 'storage', 'downstream'];
     const c = {}, has = {}, e = {}, h = {};
     keys.forEach(k => { has[k] = !!allE[k]; e[k] = allE[k] || ''; c[k] = 'field' + (allE[k] ? ' is-error' : ''); h[k] = ev => this.setField(k, ev.target.value); });
-    const ic = { manager: 'input' };
+    const ic = { manager: 'input' + (f.manager === 'rpatel' ? ' prefilled' : '') };
     h.clearUser = () => this.setState({ form: Object.assign({}, f, { user: '', userLocked: false }) }, () => { const el = document.getElementById('f-user'); if (el) el.focus(); });
     h.clearManager = () => this.setField('manager', '');
     h.clearOwner = () => this.setField('owner', '');
