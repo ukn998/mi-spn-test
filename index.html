@@ -668,9 +668,10 @@ a{color:#162f7f}a:hover{color:#0f2260}
 
       <div class="{{c.freq}}">
         <span class="flabel" id="lbl-fq">How frequently do you access or extract data from the UDP database?<span class="req">*</span></span>
-        <div class="dd half">
-          <button class="dd-btn" onClick="{{dd.freq.toggle}}" aria-haspopup="listbox" aria-expanded="{{dd.freq.open}}" aria-labelledby="lbl-fq"><span class="{{dd.freq.valCls}}">{{dd.freq.text}}</span><span class="chev"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></span></button>
-          <sc-if value="{{dd.freq.open}}" hint-placeholder-val="{{false}}"><div class="dd-menu" role="listbox"><sc-for list="{{dd.freq.opts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+        <div class="choices" role="radiogroup" aria-labelledby="lbl-fq">
+          <sc-for list="{{ch.freq}}" as="o" hint-placeholder-count="5">
+            <button class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rdot"></span>{{o.label}}</button>
+          </sc-for>
         </div>
         <sc-if value="{{has.freq}}" hint-placeholder-val="{{false}}"><p class="field-err">{{e.freq}}</p></sc-if>
       </div>
@@ -1636,9 +1637,8 @@ class Component extends DCLogic {
     const fv = Object.assign({}, f, { userOpen: !f.userLocked, hasManager: !!f.manager, hasOwner: !!f.owner });
     const dd = {};
     ['tenantType', 'storage'].forEach(k => { dd[k] = this.ddVals(k, OPTS[k], f[k], PH); });
-    dd.freq = this.ddVals('freq', OPTS.freq, f.freq, 'Select how often');
     const ch = {};
-    ['existingSpn', 'authType', 'downstream'].forEach(k => { ch[k] = OPTS[k].map(o => ({ label: o, on: f[k] === o, cls: 'choice' + (f[k] === o ? ' is-on' : ''), pick: () => this.setField(k, o) })); });
+    ['existingSpn', 'authType', 'freq', 'downstream'].forEach(k => { ch[k] = OPTS[k].map(o => ({ label: o, on: f[k] === o, cls: 'choice' + (f[k] === o ? ' is-on' : ''), pick: () => this.setField(k, o) })); });
 
     const bj = {
       qs: BJQ.map(q => {
